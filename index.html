@@ -8,674 +8,745 @@
 
 <style>
 :root{
-  --red:#a71930;
-  --dark:#10080d;
-  --pink:#f5c4ce;
-  --gold:#e9c477;
-  --cream:#fff4e9;
-  --panel:#29121c;
+ --red:#a71930;
+ --dark:#10070d;
+ --panel:#27111d;
+ --pink:#f5b7ca;
+ --gold:#e9c477;
+ --cream:#fff4e9;
+ --muted:#c8aeb8;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--dark);
-  color:var(--cream);
-  font-family:Georgia,serif;
-  overflow-x:hidden;
+ margin:0;background:var(--dark);color:var(--cream);
+ font-family:Georgia,serif;overflow-x:hidden;
 }
 button{
-  border:1px solid #e9a7b6;
-  border-radius:25px;
-  padding:13px 21px;
-  background:linear-gradient(135deg,#a71930,#671426);
-  color:white;
-  font-size:15px;
-  cursor:pointer;
-  margin:7px;
-  transition:.2s;
+ border:1px solid #d88b9e;border-radius:30px;
+ padding:13px 20px;background:var(--red);
+ color:white;font-size:15px;cursor:pointer;
+ margin:6px;transition:.25s;
 }
 button:hover{transform:translateY(-2px);filter:brightness(1.2)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .page{
-  min-height:100vh;
-  padding:35px 17px 65px;
-  display:none;
-  text-align:center;
-  position:relative;
-  background:
-    radial-gradient(ellipse at top,#612333 0%,transparent 58%),
-    var(--dark);
+ display:none;min-height:100vh;padding:28px 17px 70px;
+ text-align:center;position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at top,#57202e 0%,transparent 55%),
+ radial-gradient(ellipse at bottom,#341321 0%,transparent 55%),
+ var(--dark);
 }
-.page.active{display:block;animation:appear .6s ease}
-@keyframes appear{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:none}
+.page.active{display:block;animation:pageIn .65s ease}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:none}
 }
-h1{
-  font-size:clamp(36px,9vw,65px);
-  color:var(--pink);
-  margin:12px 0;
-  text-shadow:0 0 25px #e85c7c66;
-}
+h1{font-size:clamp(36px,9vw,66px);color:var(--pink);margin:12px 0}
 h2{color:var(--gold)}
 p{line-height:1.7}
-.small{font-size:12px;letter-spacing:2px;opacity:.7}
-.character{
-  width:min(230px,65vw);
-  max-height:350px;
-  object-fit:contain;
-  filter:drop-shadow(0 12px 20px #0009);
-}
-.character.large{width:min(280px,75vw);max-height:390px}
-.photo{
-  width:min(290px,88vw);
-  max-height:380px;
-  object-fit:cover;
-  border-radius:20px;
-  border:2px solid #d9a2ad;
-  box-shadow:0 10px 35px #0009;
-}
+.small{font-size:12px;letter-spacing:2px;color:var(--muted)}
 .panel{
-  max-width:650px;
-  margin:22px auto;
-  padding:23px;
-  border:1px solid #a85b6b;
-  border-radius:22px;
-  background:linear-gradient(145deg,#351522ed,#1d0c14ed);
-  box-shadow:0 15px 40px #0007;
+ max-width:680px;margin:22px auto;padding:23px;
+ border:1px solid #a85b6b;border-radius:24px;
+ background:linear-gradient(145deg,#351522ee,#1b0b13f5);
+ box-shadow:0 15px 45px #0008;
 }
-.glow{animation:glow 2s infinite alternate}
-@keyframes glow{
-  to{filter:drop-shadow(0 0 20px #ff91ae)}
+.character{
+ width:min(230px,65vw);max-height:330px;
+ object-fit:contain;filter:drop-shadow(0 12px 20px #0009);
 }
-input{
-  padding:14px;
-  border-radius:20px;
-  border:1px solid var(--pink);
-  background:#fff4e9;
-  color:#211;
-  font-size:16px;
-  width:min(290px,90%);
-  text-align:center;
+.photo{
+ width:min(430px,92vw);max-height:440px;object-fit:contain;
+ border-radius:20px;border:2px solid var(--gold);
+ box-shadow:0 12px 35px #0009;
 }
-.choices{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:5px;
+input,textarea{
+ width:min(420px,95%);padding:14px;
+ border-radius:15px;border:1px solid var(--pink);
+ background:#fff4e9;color:#211;font:16px Georgia;
+ margin:8px;
 }
-.choices button{max-width:320px}
-.petals{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
-  z-index:8;
+textarea{min-height:130px;resize:vertical}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.petal{position:absolute;top:-30px;color:#f3a9bc;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}
+.glow{animation:glow 1.8s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 23px #ff9db9)}}
+.heart{font-size:32px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.topbar{
+ position:sticky;top:0;z-index:7;background:#16090ded;
+ border-bottom:1px solid #75404d;padding:10px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;font-size:13px;
 }
-.petal{
-  position:absolute;
-  top:-30px;
-  color:#e9a0b0;
-  animation:fall linear infinite;
-  opacity:.65;
+.jar-area{display:flex;align-items:center;gap:10px}
+.jar{
+ width:68px;height:80px;border:3px solid #e7c8d0;
+ border-radius:13px 13px 21px 21px;position:relative;
+ background:linear-gradient(transparent,#ffffff12);
+ overflow:hidden;display:flex;align-items:end;
+ justify-content:center;flex-wrap:wrap;padding:5px;
+ box-shadow:0 0 16px #ff9cbd44;
 }
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(400deg)}
+.jar:before{
+ content:"";position:absolute;top:-7px;left:12px;right:12px;
+ height:8px;border:2px solid #e7c8d0;border-radius:5px;
+ background:#4b2934;
 }
-.progress{
-  height:9px;
-  background:#44202a;
-  border-radius:10px;
-  max-width:400px;
-  margin:20px auto;
-  overflow:hidden;
+.jar-heart{font-size:16px;animation:jarPop .4s ease}
+@keyframes jarPop{from{transform:translateY(-45px) scale(.3)}to{transform:none}}
+.flying-heart{
+ position:fixed;z-index:20;font-size:28px;pointer-events:none;
+ animation:flyHeart 1.3s ease-in forwards;
 }
-.progress span{
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,var(--red),var(--gold));
-  width:0;
-  border-radius:10px;
-  transition:.4s;
+@keyframes flyHeart{
+ 0%{transform:translate(0,0) scale(.5);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}
 }
 .mission-card{
-  max-width:600px;
-  margin:15px auto;
-  padding:20px;
-  border:1px solid #9e5366;
-  background:#29121c;
-  border-radius:18px;
-  text-align:left;
+ max-width:580px;margin:13px auto;padding:17px;
+ border:1px solid #9d596b;border-radius:18px;
+ background:#301522;
 }
-.mission-card strong{color:var(--gold)}
-.puzzle-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:7px;
-  width:min(320px,88vw);
-  margin:20px auto;
-}
-.puzzle-tile{
-  aspect-ratio:1;
-  background-size:200% 200%;
-  border:2px solid var(--pink);
-  border-radius:10px;
-  cursor:pointer;
-  transition:.2s;
-}
-.puzzle-tile.selected{
-  outline:4px solid var(--gold);
-  transform:scale(.96);
-}
-.puzzle-tile.locked{
-  background:#32141e!important;
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-size:30px;
-}
-.earned{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:15px auto;
-}
-.piece{
-  width:55px;
-  height:55px;
-  border:1px solid var(--gold);
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:#3b1925;
-  font-size:25px;
-}
-.awards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
-  gap:12px;
-}
-.award{
-  background:linear-gradient(145deg,#421a29,#24101a);
-  border:1px solid var(--gold);
-  border-radius:16px;
-  padding:17px;
-}
-.heart{font-size:30px;animation:heartbeat 1.5s infinite}
-@keyframes heartbeat{50%{transform:scale(1.2)}}
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin:20px auto;
-}
-.gallery img,.gallery video{
-  width:100%;
-  height:170px;
-  object-fit:cover;
-  border-radius:13px;
-  border:1px solid #b76b7e;
-}
+.room-number{font-size:12px;letter-spacing:3px;color:var(--pink)}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.choices button{max-width:340px}
 #feedback{min-height:28px;color:var(--gold)}
-footer{opacity:.5;margin-top:40px;font-size:12px}
-.notice{font-size:13px;color:#e9c477}
+.memory-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;max-width:410px;margin:20px auto;
+}
+.memory-card{
+ aspect-ratio:1;border:1px solid var(--gold);border-radius:13px;
+ background:linear-gradient(145deg,#72253b,#2b101b);
+ font-size:clamp(22px,7vw,38px);display:grid;place-items:center;
+ cursor:pointer;
+}
+.memory-card.matched{background:#29402e;border-color:#a5d7a6}
+.puzzle-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:4px;width:min(440px,94vw);margin:20px auto;
+}
+.tile{
+ aspect-ratio:1;background-size:300% 300%;
+ background-repeat:no-repeat;border:2px solid #f5c4ce;
+ border-radius:5px;cursor:pointer;
+}
+.tile.selected{outline:4px solid var(--gold);z-index:2}
+.tile.locked{filter:brightness(.25);display:grid;place-items:center;color:white;font-size:25px}
+.award-room{
+ border:1px solid var(--gold);border-radius:22px;
+ padding:22px;margin:18px auto;max-width:520px;
+ background:linear-gradient(150deg,#4a1b2a,#180b12);
+}
+.trophy{font-size:75px;filter:drop-shadow(0 0 15px #e9c477)}
+.certificate{
+ background:#fff2d7;color:#47232b;border:8px double #bd9655;
+ padding:23px;margin:18px auto;max-width:480px;
+}
+.certificate h2{color:#8b263b}
+.bouquet{font-size:65px;letter-spacing:5px}
+.room-buttons{margin-top:20px}
+.hidden{display:none!important}
+footer{opacity:.55;margin-top:35px;font-size:12px}
 </style>
 </head>
 
 <body>
 <div class="petals" id="petals"></div>
 
-<!-- ENTRANCE -->
+<!-- TOP BAR -->
+<div class="topbar" id="topbar" style="display:none">
+ <div><b>🐰 OPERATION BUNNY</b><br><span id="roomName">Mission Control</span></div>
+ <div class="jar-area">
+  <div class="jar" id="heartJar"></div>
+  <b><span id="heartCount">0</span> hearts</b>
+ </div>
+</div>
+
+<!-- OPENING -->
 <section class="page active" id="entrance">
-  <p class="small">A CLASSIFIED FRIENDSHIP EXPERIENCE</p>
+ <p class="small">A CLASSIFIED FRIENDSHIP EXPERIENCE</p>
+ <h1>Operation Bunny</h1>
+ <div class="panel">
+  <img class="character glow" src="C9EA01A8-31FC-41D0-8C59-664D84747C5C.png"
+       alt="Ovy's anime character">
+  <h2>Agent Ovy reporting for duty.</h2>
+  <p>A little world has been prepared for someone very special.</p>
+  <button onclick="go('home')">OPEN THE MISSION PORTAL ✨</button>
+ </div>
+ <footer>Created by Agent Ovy.</footer>
+</section>
 
-  <img class="character large glow"
-       src="C9EA01A8-31FC-41D0-8C59-664D84747C5C.png"
-       alt="Ovy's full-body character">
-
-  <h1>Operation Bunny</h1>
-  <p>Well, well, well... look who finally arrived. 🌝</p>
-
-  <div class="panel">
-    <p class="small">TOP SECRET • AGENT ACCESS REQUIRED</p>
-    <h2>IDENTITY VERIFICATION</h2>
-    <p>Only one person is authorised to enter this little universe.</p>
-    <input id="password" placeholder="Enter the secret date">
-    <br>
-    <button onclick="login()">Enter the universe ✨</button>
-    <p id="loginMessage"></p>
-  </div>
-  <footer>Created with love, by Ovy.</footer>
+<!-- HOME -->
+<section class="page" id="home">
+ <p class="small">WELCOME TO YOUR CLASSIFIED DESTINATION</p>
+ <h1>Heyy mommy🌝</h1>
+ <div class="panel">
+  <img class="character glow" src="C9EA01A8-31FC-41D0-8C59-664D84747C5C.png"
+       alt="Agent Ovy">
+  <h2>Welcome to our world 🤭</h2>
+  <p>Agent Ovy has a special mission prepared for you.</p>
+  <p>But first, identity verification.</p>
+  <input id="password" placeholder="Enter the secret date">
+  <br><button onclick="login()">VERIFY IDENTITY</button>
+  <p id="loginMessage"></p>
+ </div>
+ <div class="panel">
+  <h2>THE REUNION COUNTDOWN</h2>
+  <p>Until 13 January 2027</p>
+  <h1 id="countdown">Loading...</h1>
+ </div>
 </section>
 
 <!-- BRIEFING -->
 <section class="page" id="briefing">
-  <p class="small">MISSION CONTROL</p>
-  <h1>Welcome, Mommy.</h1>
-
-  <img class="character"
-       src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png"
-       alt="Thembi's character">
-
-  <div class="panel">
-    <h2>AGENT THEMBI</h2>
-    <p>Your mission is to explore our friendship files, complete four missions and collect four puzzle pieces.</p>
-    <p>Once you've collected them all, you'll unlock the final friendship puzzle.</p>
-    <p class="notice">Warning: excessive nonsense and emotional moments may occur.</p>
-    <button onclick="go('mission1')">Accept mission</button>
-  </div>
+ <p class="room-number">MISSION CONTROL · FILE OB-210226</p>
+ <h1>Agent Thembi.</h1>
+ <div class="panel">
+  <img class="character" src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png"
+       alt="Agent Thembi">
+  <h2>YOUR MISSION</h2>
+  <p>You have been summoned to complete a mission. To piece back together what our friendship means to us.</p>
+  <p>Complete the games, collect the puzzle pieces, unlock the hidden message and claim your rewards.</p>
+  <p>Agent Ovy will be monitoring your progress. 🌝</p>
+  <button onclick="go('missionhub')">ACCEPT MISSION</button>
+ </div>
 </section>
 
-<!-- MISSION 1 -->
-<section class="page" id="mission1">
-  <p class="small">MISSION 01 / FRIENDSHIP INTELLIGENCE</p>
-  <h1>The Friendship Files</h1>
-
-  <img class="character"
-       src="C9EA01A8-31FC-41D0-8C59-664D84747C5C.png"
-       alt="Ovy">
-
-  <div class="panel">
-    <h2 id="question"></h2>
-    <div class="choices" id="answers"></div>
-    <p id="feedback"></p>
-    <p id="score"></p>
-  </div>
-  <div class="progress"><span id="bar1"></span></div>
+<!-- MISSION HUB -->
+<section class="page" id="missionhub">
+ <p class="room-number">MISSION 01 · FRIENDSHIP RECOVERY</p>
+ <h1>The Friendship Files</h1>
+ <div class="panel">
+  <img class="photo" src="IMG_5419.jpeg" alt="Our friendship picture">
+  <h2>Recover the missing pieces.</h2>
+  <p>Five separate challenges. Each completed challenge earns puzzle pieces and hearts.</p>
+  <div id="missionList"></div>
+ </div>
 </section>
 
-<!-- MISSION 2 -->
-<section class="page" id="mission2">
-  <p class="small">MISSION 02 / FINANCIAL INVESTIGATION</p>
-  <h1>The Durban Apartment</h1>
-
-  <img class="photo" src="IMG_5419.jpeg" alt="Our friendship photo">
-
-  <div class="panel">
-    <p>We've found an apartment in Durban.</p>
-    <h2>Monthly rent: R10,000</h2>
-    <p>Now, how exactly are we splitting this rent?</p>
-
-    <div class="choices">
-      <button onclick="rent(false)">R5,000 each</button>
-      <button onclick="rent(true)">Thembi: R9,999<br>Ovy: R1</button>
-      <button onclick="rent(false)">Thembi: R4,000<br>Ovy: R6,000</button>
-    </div>
-    <p id="rentFeedback"></p>
-  </div>
+<!-- GAME 1 -->
+<section class="page" id="game1">
+ <p class="room-number">ROOM 01 · FRIENDSHIP KNOWLEDGE</p>
+ <h1>How well do you know us?</h1>
+ <div class="panel">
+  <img class="character" src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png" alt="Thembi">
+  <h2 id="quizQuestion"></h2>
+  <div class="choices" id="quizAnswers"></div>
+  <p id="quizFeedback"></p>
+  <p id="quizProgress"></p>
+ </div>
 </section>
 
-<!-- MISSION 3 -->
-<section class="page" id="mission3">
-  <p class="small">MISSION 03 / MEMORY RECALL</p>
-  <h1>Evidence Room</h1>
-
-  <img class="character"
-       src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png"
-       alt="Thembi">
-
-  <div class="panel">
-    <h2>Question from the friendship files:</h2>
-    <p>What happened after the shoelace situation?</p>
-    <div class="choices">
-      <button onclick="memoryAnswer(false)">We went home.</button>
-      <button onclick="memoryAnswer(true)">We arrived late, got punished and sat there snickering.</button>
-      <button onclick="memoryAnswer(false)">We forgot what happened.</button>
-    </div>
-    <p id="memoryFeedback"></p>
-  </div>
+<!-- GAME 2 -->
+<section class="page" id="game2">
+ <p class="room-number">ROOM 02 · MEMORY RECOGNITION</p>
+ <h1>Memory Match</h1>
+ <div class="panel">
+  <p>Find the matching pairs. Every pair is part of our little friendship universe.</p>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <p id="memoryFeedback"></p>
+ </div>
 </section>
 
-<!-- MISSION 4 -->
-<section class="page" id="mission4">
-  <p class="small">MISSION 04 / FINAL CHECK</p>
-  <h1>One Last Test</h1>
-
-  <div class="panel">
-    <img class="photo" src="IMG_5408.png" alt="Our bicep-heart memory">
-    <h2>Which emojis are our little signature?</h2>
-    <div class="choices">
-      <button onclick="emojiAnswer(false)">😂 and 😭</button>
-      <button onclick="emojiAnswer(true)">🌝 and 🌚</button>
-      <button onclick="emojiAnswer(false)">❤️ and 💙</button>
-    </div>
-    <p id="emojiFeedback"></p>
+<!-- GAME 3 -->
+<section class="page" id="game3">
+ <p class="room-number">ROOM 03 · CLASSIFIED COMMUNICATION</p>
+ <h1>Decode our language</h1>
+ <div class="panel">
+  <h1>🌝 + 🌚</h1>
+  <h2>Which emoji belongs to whom?</h2>
+  <p>Ovy sends which one?</p>
+  <div class="choices">
+   <button onclick="emojiAnswer(false)">🌚</button>
+   <button onclick="emojiAnswer(true)">🌝</button>
   </div>
+  <p id="emojiFeedback"></p>
+  <div id="emojiNext" class="hidden">
+   <h2>And Thembi sends...?</h2>
+   <div class="choices">
+    <button onclick="emojiSecond(true)">🌚</button>
+    <button onclick="emojiSecond(false)">🌝</button>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- PUZZLE -->
-<section class="page" id="puzzlePage">
-  <p class="small">FINAL MISSION / RECONSTRUCTION</p>
-  <h1>Put Us Back Together</h1>
-
-  <div class="panel">
-    <h2>Your collected puzzle pieces</h2>
-    <p>You've earned all four pieces by completing your missions!</p>
-
-    <div class="earned" id="earnedPieces"></div>
-
-    <p>Now tap any two pieces to swap them. Put the picture back together!</p>
-    <p class="notice">It's only a 2×2 puzzle. We are keeping things peaceful. 😭</p>
-
-    <div class="puzzle-grid" id="puzzleGrid"></div>
-    <p id="puzzleFeedback"></p>
-    <button onclick="shufflePuzzle()">Shuffle puzzle</button>
+<!-- GAME 4 -->
+<section class="page" id="game4">
+ <p class="room-number">ROOM 04 · THE BICEP HEART FILE</p>
+ <h1>Special evidence.</h1>
+ <div class="panel">
+  <img class="photo" src="IMG_5408.png" alt="Our bicep heart memory">
+  <h2>THE BICEP HEART.</h2>
+  <p>Some memories don't need explaining. They just need to be remembered.</p>
+  <p>What does this picture represent in our friendship files?</p>
+  <div class="choices">
+   <button onclick="bicepAnswer(false)">A random Tuesday</button>
+   <button onclick="bicepAnswer(true)">Our iconic bicep heart</button>
+   <button onclick="bicepAnswer(false)">A school assignment</button>
   </div>
+  <p id="bicepFeedback"></p>
+ </div>
 </section>
 
-<!-- HUG -->
-<section class="page" id="hug">
-  <p class="small">BONUS UNLOCKED</p>
-  <h1>A Little Pause...</h1>
-
-  <div class="panel">
-    <img class="character glow"
-         src="B43802B4-998C-4ECC-AADE-F8492F5CA202.gif"
-         alt="Virtual hug animation">
-
-    <h2>Virtual hug delivered.</h2>
-    <p>This is just a preview, ma. The real one is still waiting for you. And I promise, it's going to be worth the wait. 🥹</p>
-    <button onclick="go('awards')">Continue to your awards</button>
+<!-- GAME 5 -->
+<section class="page" id="game5">
+ <p class="room-number">ROOM 05 · THE DURBAN PROPERTY FILE</p>
+ <h1>Apartment negotiations</h1>
+ <div class="panel">
+  <img class="photo" src="IMG_5419.jpeg" alt="Our friendship">
+  <h2>Monthly rent: R10,000</h2>
+  <p>We've found our imaginary apartment in Durban. Who pays what?</p>
+  <div class="choices">
+   <button onclick="rentAnswer(false)">R5,000 each</button>
+   <button onclick="rentAnswer(true)">Thembi R9,999 · Ovy R1</button>
+   <button onclick="rentAnswer(false)">Thembi R4,000 · Ovy R6,000</button>
   </div>
+  <p id="rentFeedback"></p>
+ </div>
 </section>
 
-<!-- AWARDS -->
-<section class="page" id="awards">
-  <p class="small">THE BUNNY AWARDS PRESENT</p>
-  <h1>For Thembi.</h1>
-
-  <img class="character"
-       src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png"
-       alt="Thembi">
-
-  <div class="panel">
-    <h2>Tonight's award recipient</h2>
-    <div class="awards">
-      <div class="award">
-        <h2>🏆</h2>
-        <b>Best Listener</b>
-        <p>For listening to my classroom stories instead of doing your work.</p>
-      </div>
-      <div class="award">
-        <h2>🌹</h2>
-        <b>Rose Energy</b>
-        <p>For being one of a kind.</p>
-      </div>
-      <div class="award">
-        <h2>💗</h2>
-        <b>Safe Place Award</b>
-        <p>For being there through everything.</p>
-      </div>
-      <div class="award">
-        <h2>🐰</h2>
-        <b>Best Bunny</b>
-        <p>There was never any competition.</p>
-      </div>
-    </div>
-    <button onclick="go('letter')">Open your final surprise</button>
+<!-- PUZZLE ROOM -->
+<section class="page" id="puzzleRoom">
+ <p class="room-number">MISSION 01 · FINAL CHALLENGE</p>
+ <h1>Put us back together.</h1>
+ <div class="panel">
+  <p>You've earned all nine pieces. Now put our picture back together.</p>
+  <p>Tap any two pieces to swap them. No complicated sliding, ma. 😭</p>
+  <div class="puzzle-grid" id="puzzleGrid"></div>
+  <p id="puzzleFeedback"></p>
+  <button onclick="shufflePuzzle()">Shuffle puzzle</button>
+  <div id="puzzleFinish" class="hidden">
+   <h2>YOU DID IT!</h2>
+   <p>Our picture is back together. 🥹</p>
+   <button onclick="completeMissionOne()">UNLOCK MISSION 02</button>
   </div>
+ </div>
 </section>
 
-<!-- FINAL LETTER -->
-<section class="page" id="letter">
-  <p class="small">FINAL MISSION COMPLETE</p>
-  <h1>For my Mommy.</h1>
+<!-- MESSAGE UNLOCK -->
+<section class="page" id="messageUnlock">
+ <p class="room-number">MISSION 02 · MESSAGE RECOVERED</p>
+ <h1>A message from Ovy.</h1>
+ <div class="panel">
+  <img class="character" src="C9EA01A8-31FC-41D0-8C59-664D84747C5C.png" alt="Ovy">
+  <h2>Dear Mommy,</h2>
+  <p>We have grown so rapidly close to each other in a span of a year.</p>
+  <p>You're my safe place and I'm yours. You continue to fight to see me become a better person. You're always there to listen, and I'm always there with advice.</p>
+  <p>You fight to be a good friend to me. You could even stop writing your schoolwork just to listen to whatever story I have in class.</p>
+  <p>I call you Bunny because I adore you. I always feel a need to protect you. You're older than me by months, but you're always so tiny in my heart.</p>
+  <p>We call each other Ma or Mommy because we think they're cute. And of course, we're each other's wife. 😭</p>
+  <h2>🌝 + 🌚</h2>
+  <p>One friendship. Two very unserious people.</p>
+  <button onclick="go('awardsIntro')">CONTINUE TO MISSION 03</button>
+ </div>
+</section>
 
-  <img class="photo" src="IMG_5419.jpeg" alt="The two of us">
+<!-- AWARDS INTRO -->
+<section class="page" id="awardsIntro">
+ <p class="room-number">MISSION 03 · THE BUNNY AWARDS</p>
+ <h1>The ceremony begins.</h1>
+ <div class="panel">
+  <img class="character" src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png" alt="Thembi">
+  <p>Tonight, we recognise one very special agent.</p>
+  <h2>AGENT THEMBI.</h2>
+  <p>Each award is yours to claim. One at a time.</p>
+  <button onclick="showAward(0)">START THE CEREMONY</button>
+ </div>
+</section>
 
-  <div class="panel">
-    <h2>Dear Thembi,</h2>
-    <p>Well done mommy! I knew you would complete this mission.</p>
-    <p>And this is a message of thanks for always being there for me. For helping me with things I struggle with. Our friendship truly means something so special to me.</p>
-    <p>And I love you more than words could say. Thanks ma, for everything 🥹</p>
-    <div class="heart">♥</div>
-    <h2>One year of us.</h2>
-    <p>21 February 2026 — Forever in the friendship files.</p>
-
-    <img class="photo" src="IMG_5408.png" alt="Bicep-heart memory">
-    <p>Love, Ovy 🌝</p>
+<!-- AWARD ROOM -->
+<section class="page" id="awardRoom">
+ <p class="room-number">THE BUNNY AWARDS · OFFICIAL PRESENTATION</p>
+ <h1 id="awardTitle">An award for you.</h1>
+ <div class="award-room">
+  <div class="trophy">🏆</div>
+  <h2 id="awardName"></h2>
+  <img class="character" src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png" alt="Thembi">
+  <div class="certificate">
+   <p>OFFICIAL CERTIFICATE OF APPRECIATION</p>
+   <h2 id="certAward"></h2>
+   <p>This certificate is proudly presented to</p>
+   <h2>AGENT THEMBI</h2>
+   <p id="certReason"></p>
+   <p>Presented by Agent Ovy 🌝</p>
+   <p>OPERATION BUNNY · 2027</p>
   </div>
+  <button onclick="nextAward()">NEXT AWARD</button>
+ </div>
+</section>
 
-  <div class="panel">
-    <h2>Our little scrapbook</h2>
-    <p>A few more pieces of our friendship.</p>
-    <div class="gallery">
-      <img src="IMG_7281.jpeg" alt="Ovy photo">
-      <img src="df655ad0-829b-4dba-b7ed-0aa17304031a.jpeg" alt="Thembi photo">
-      <img src="2DFAB090-7EF8-4D89-934A-63DB866F066D.jpeg" alt="Thembi memory">
-      <img src="temp_image_209B8901-5F8E-4E01-89B9-13BBC8E6AF78.jpeg" alt="Friendship memory">
-    </div>
-    <p class="small">OPERATION BUNNY — END OF TRANSMISSION</p>
+<!-- FINAL MISSION -->
+<section class="page" id="finalMission">
+ <p class="room-number">FINAL MISSION · THE LAST REWARD</p>
+ <h1>Something beautiful awaits.</h1>
+ <div class="panel">
+  <div class="bouquet">🤍🌸🤍</div>
+  <h2>A bouquet of lilies.</h2>
+  <p>Because you deserve something beautiful, Mommy.</p>
+  <p>And because this friendship deserves a little keepsake.</p>
+  <button onclick="revealLilies()">REVEAL YOUR FINAL GIFT</button>
+  <div id="lilyReveal" class="hidden">
+   <h1>🤍 Lilies for Bunny 🤍</h1>
+   <p>Well done mommy! I knew you would complete this mission.</p>
+   <p>And this is a message of thanks for always being there for me. For helping me with things I struggle with. Our friendship truly means something so special to me.</p>
+   <p>And I love you more than words could say. Thanks ma, for everything 🥹</p>
+   <img class="photo" src="IMG_5419.jpeg" alt="Our friendship picture">
+   <h2>Love, Ovy 🌝</h2>
+   <button onclick="go('messageStation')">LEAVE A MESSAGE FOR OVY</button>
   </div>
+ </div>
+</section>
+
+<!-- MESSAGE STATION -->
+<section class="page" id="messageStation">
+ <p class="room-number">FINAL DESTINATION · MESSAGE STATION</p>
+ <h1>Wanna leave me a cute message? 🌝</h1>
+ <div class="panel">
+  <img class="character" src="13EFC271-6997-45C3-93A7-8B9DBB4D007B.png" alt="Thembi">
+  <p>Here space below. Take your time ma, no one's in a rush 🤭</p>
+  <textarea id="friendMessage" placeholder="Write your message here..."></textarea>
+  <p class="small">Your message will need a connected form service to reach Ovy.</p>
+  <button onclick="saveMessage()">SAVE MY MESSAGE</button>
+  <p id="messageFeedback"></p>
+ </div>
+ <footer>OPERATION BUNNY · END OF TRANSMISSION</footer>
 </section>
 
 <script>
-const missions=[
- {
-  q:"What do I sometimes drag you by when you're walking too slowly?",
-  a:["Your bag or jersey","Your shoes","Your hair"],
-  correct:0
- },
- {
-  q:"What do we do when someone in class says something ridiculous?",
-  a:["Pretend not to hear","Look at each other and laugh","Start an argument"],
-  correct:1
- },
- {
-  q:"What do I love about our friendship?",
-  a:["That we never talk","That we listen and show up for each other","That we compete all the time"],
-  correct:1
- }
+const FILES={
+ ovy:"C9EA01A8-31FC-41D0-8C59-664D84747C5C.png",
+ thembi:"13EFC271-6997-45C3-93A7-8B9DBB4D007B.png",
+ both:"IMG_5419.jpeg",
+ bicep:"IMG_5408.png",
+ hug:"B43802B4-998C-4ECC-AADE-F8492F5CA202.gif"
+};
+
+let hearts=0;
+let pieces=0;
+let completedGames={};
+let awardIndex=0;
+
+const games=[
+ {id:"game1",name:"Friendship Files Quiz",pieces:2},
+ {id:"game2",name:"Memory Match",pieces:2},
+ {id:"game3",name:"Emoji Decoder",pieces:2},
+ {id:"game4",name:"Bicep Heart Evidence",pieces:2},
+ {id:"game5",name:"Apartment Negotiations",pieces:1}
 ];
 
-let qi=0;
-let points=0;
-let earned=[false,false,false,false];
-let puzzleTiles=[0,1,2,3];
-let selectedTile=null;
+const quiz=[
+ {q:"What was the rent arrangement in our imaginary Durban apartment?",a:["Half each","Thembi R9,999 and Ovy R1","Ovy pays everything"],correct:1},
+ {q:"What does Ovy sometimes drag Thembi by?",a:["Her bag or jersey","Her shoes","Her hair"],correct:0},
+ {q:"What do we do when someone in class says something ridiculous?",a:["Pretend not to hear","Look at each other and laugh","Start an argument"],correct:1},
+ {q:"What happened after the shoelace situation?",a:["We went home","We arrived late and got punished","We skipped class"],correct:1},
+ {q:"What does Ovy call Thembi because she adores her?",a:["Shark","Bunny","Professor"],correct:1}
+];
 
 function go(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
+ document.getElementById("topbar").style.display=
+ ["entrance","home"].includes(id)?"none":"flex";
+ const names={
+ briefing:"Mission briefing",missionhub:"Mission control",
+ game1:"Friendship quiz",game2:"Memory match",
+ game3:"Emoji decoder",game4:"Bicep heart file",
+ game5:"Apartment negotiations",puzzleRoom:"Puzzle room",
+ messageUnlock:"Message recovered",awardsIntro:"Awards ceremony",
+ awardRoom:"Bunny Awards",finalMission:"Final mission",
+ messageStation:"Message station"
+ };
+ document.getElementById("roomName").textContent=names[id]||"Mission Control";
  window.scrollTo(0,0);
-
- if(id==="mission1")showQuestion();
- if(id==="puzzlePage")drawPuzzle();
+ if(id==="missionhub")renderMissionList();
+ if(id==="game1")startQuiz();
+ if(id==="game2")startMemory();
+ if(id==="puzzleRoom")drawPuzzle();
 }
 
 function login(){
- const value=document.getElementById("password").value
-  .toLowerCase().replace(/[^a-z0-9]/g,"");
-
- if(value==="21february2026" || value==="21022026"){
+ const value=document.getElementById("password").value.toLowerCase().replace(/[^a-z0-9]/g,"");
+ if(value==="21february2026"||value==="21022026"){
   go("briefing");
  }else{
-  document.getElementById("loginMessage").textContent=
-   "Hmm. That's not the date, Mommy. Try again. 🌝";
+  document.getElementById("loginMessage").textContent="Hmm. That's not the date, Mommy. Try again. 🌝";
  }
 }
 
-function unlockPiece(number){
- earned[number-1]=true;
- updateEarned();
-}
-
-function updateEarned(){
- const box=document.getElementById("earnedPieces");
- box.innerHTML="";
- earned.forEach((isEarned,i)=>{
-  const piece=document.createElement("div");
-  piece.className="piece";
-  piece.textContent=isEarned?"💗":"🔒";
-  box.appendChild(piece);
- });
-}
-
-function showQuestion(){
- const q=document.getElementById("question");
- const answers=document.getElementById("answers");
-
- if(qi>=missions.length){
-  q.textContent="Mission complete!";
-  answers.innerHTML=
-   "<p>You scored "+points+" out of "+missions.length+". Well done, ma!</p>";
-  setTimeout(()=>{
-   unlockPiece(1);
-   go("mission2");
-  },1100);
+function updateCountdown(){
+ const target=new Date("2027-01-13T00:00:00+02:00").getTime();
+ const diff=target-Date.now();
+ if(diff<=0){
+  document.getElementById("countdown").textContent="THE DAY IS HERE! 💗";
   return;
  }
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff%86400000/3600000);
+ const mins=Math.floor(diff%3600000/60000);
+ const secs=Math.floor(diff%60000/1000);
+ document.getElementById("countdown").textContent=
+ `${days}d ${hours}h ${mins}m ${secs}s`;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
 
- const m=missions[qi];
- q.textContent=m.q;
- answers.innerHTML="";
- m.a.forEach((answer,i)=>{
-  const b=document.createElement("button");
-  b.textContent=answer;
-  b.onclick=()=>answerQuestion(i);
-  answers.appendChild(b);
+function renderMissionList(){
+ const list=document.getElementById("missionList");
+ list.innerHTML="";
+ games.forEach((g,i)=>{
+  const finished=completedGames[g.id];
+  const div=document.createElement("div");
+  div.className="mission-card";
+  div.innerHTML=`<b>ROOM 0${i+1} · ${g.name}</b>
+   <p>${finished?"<span style='color:#a5d7a6'>MISSION COMPLETE ✓</span>":"Puzzle pieces available: "+g.pieces}</p>
+   <button ${finished?"disabled":""} onclick="go('${g.id}')">${finished?"COMPLETED":"ENTER ROOM"}</button>`;
+  list.appendChild(div);
  });
-
- document.getElementById("score").textContent=
-  "Question "+(qi+1)+" of "+missions.length;
- document.getElementById("bar1").style.width=
-  (qi/missions.length*100)+"%";
+ if(Object.keys(completedGames).length===5){
+  const b=document.createElement("button");
+  b.textContent="ALL GAMES COMPLETE · ASSEMBLE THE PUZZLE";
+  b.onclick=()=>go("puzzleRoom");
+  list.appendChild(b);
+ }
 }
 
-function answerQuestion(i){
- const m=missions[qi];
- const feedback=document.getElementById("feedback");
-
- if(i===m.correct){
-  points++;
-  feedback.textContent="Correct! You actually remember. 😭💗";
- }else{
-  feedback.textContent="Not quite, ma. The files say otherwise. 🌝";
+function flyHearts(amount){
+ const jar=document.getElementById("heartJar");
+ const rect=jar.getBoundingClientRect();
+ for(let i=0;i<amount;i++){
+  setTimeout(()=>{
+   const heart=document.createElement("span");
+   heart.className="flying-heart";
+   heart.textContent="💗";
+   heart.style.left=(window.innerWidth/2)+"px";
+   heart.style.top=(window.innerHeight/2)+"px";
+   heart.style.setProperty("--dx",(rect.left+rect.width/2-window.innerWidth/2)+"px");
+   heart.style.setProperty("--dy",(rect.top+rect.height/2-window.innerHeight/2)+"px");
+   document.body.appendChild(heart);
+   setTimeout(()=>heart.remove(),1400);
+   setTimeout(()=>{
+    const h=document.createElement("span");
+    h.className="jar-heart";h.textContent="💗";
+    jar.appendChild(h);
+   },1000);
+  },i*140);
  }
+}
 
- document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
- qi++;
+function reward(gameId){
+ if(completedGames[gameId])return;
+ completedGames[gameId]=true;
+ const game=games.find(g=>g.id===gameId);
+ hearts+=game.pieces;
+ pieces+=game.pieces;
+ document.getElementById("heartCount").textContent=hearts;
+ flyHearts(game.pieces);
  setTimeout(()=>{
-  feedback.textContent="";
-  showQuestion();
+  alert("MISSION COMPLETE! 💗\nYou earned "+game.pieces+" puzzle pieces and "+game.pieces+" hearts!");
+  go("missionhub");
+ },1300);
+}
+
+let qIndex=0;
+function startQuiz(){
+ qIndex=0;
+ showQuestion();
+}
+function showQuestion(){
+ const q=quiz[qIndex];
+ document.getElementById("quizQuestion").textContent=q.q;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("quizProgress").textContent="Question "+(qIndex+1)+" of "+quiz.length;
+ const area=document.getElementById("quizAnswers");
+ area.innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.textContent=a;b.onclick=()=>answerQuiz(i);
+  area.appendChild(b);
+ });
+}
+function answerQuiz(i){
+ const q=quiz[qIndex];
+ if(i===q.correct){
+  document.getElementById("quizFeedback").textContent="Correct! You actually remember. 😭💗";
+ }else{
+  document.getElementById("quizFeedback").textContent="Ma, check the friendship files again. 🌝";
+ }
+ qIndex++;
+ setTimeout(()=>{
+  if(qIndex>=quiz.length)reward("game1");
+  else showQuestion();
  },850);
 }
 
-function rent(correct){
- const feedback=document.getElementById("rentFeedback");
-
- if(correct){
-  feedback.textContent=
-   "EXACTLY. R9,999 from Thembi and R1 from Ovy. Financial planning at its finest. 😭";
-  unlockPiece(2);
-  setTimeout(()=>go("mission3"),1200);
- }else{
-  feedback.textContent="Ma. Please reconsider your financial decisions. 🌝";
- }
+let memoryValues=["🌝","🌚","🌹","🌹","🐰","🐰","💗","💗","🌝"];
+let firstCard=null,secondCard=null,matched=0,lockMemory=false;
+function startMemory(){
+ matched=0;firstCard=null;secondCard=null;lockMemory=false;
+ memoryValues.sort(()=>Math.random()-.5);
+ const grid=document.getElementById("memoryGrid");
+ grid.innerHTML="";
+ document.getElementById("memoryFeedback").textContent="";
+ memoryValues.forEach((v,i)=>{
+  const b=document.createElement("button");
+  b.className="memory-card";b.textContent="?";
+  b.onclick=()=>flipCard(b,v);
+  grid.appendChild(b);
+ });
 }
-
-function memoryAnswer(correct){
- const feedback=document.getElementById("memoryFeedback");
-
- if(correct){
-  feedback.textContent="THAT'S THE ONE. We were actually in trouble and still snickering. 😭";
-  unlockPiece(3);
-  setTimeout(()=>go("mission4"),1300);
+function flipCard(button,value){
+ if(lockMemory||button.classList.contains("matched")||button===firstCard)return;
+ button.textContent=value;
+ if(!firstCard){firstCard=button;return}
+ secondCard=button;lockMemory=true;
+ if(firstCard.textContent===secondCard.textContent){
+  firstCard.classList.add("matched");secondCard.classList.add("matched");
+  matched+=2;firstCard=null;secondCard=null;lockMemory=false;
+  if(matched===memoryValues.length){
+   document.getElementById("memoryFeedback").textContent="Every memory found! 🥹";
+   setTimeout(()=>reward("game2"),900);
+  }
  }else{
-  feedback.textContent="Think again, Mommy. Check the friendship files. 🌝";
+  setTimeout(()=>{
+   firstCard.textContent="?";secondCard.textContent="?";
+   firstCard=null;secondCard=null;lockMemory=false;
+  },750);
  }
 }
 
 function emojiAnswer(correct){
- const feedback=document.getElementById("emojiFeedback");
-
+ document.getElementById("emojiFeedback").textContent=
+ correct?"Correct! Ovy is 🌝.":"Nooo, ma. Ovy is 🌝!";
+ if(correct)document.getElementById("emojiNext").classList.remove("hidden");
+}
+function emojiSecond(correct){
  if(correct){
-  feedback.textContent="Correct! 🌝🌚 You know the assignment.";
-  unlockPiece(4);
-  setTimeout(()=>{
-   updateEarned();
-   go("puzzlePage");
-  },1200);
+  document.getElementById("emojiFeedback").textContent="And Thembi is 🌚. Perfect! 💗";
+  setTimeout(()=>reward("game3"),900);
  }else{
-  feedback.textContent="No ma 😭 Think of our signature emojis!";
+  document.getElementById("emojiFeedback").textContent="Try again. Thembi is 🌚!";
  }
 }
 
+function bicepAnswer(correct){
+ if(correct){
+  document.getElementById("bicepFeedback").textContent="Correct! Our iconic bicep heart. 😭";
+  setTimeout(()=>reward("game4"),900);
+ }else{
+  document.getElementById("bicepFeedback").textContent="Ma, you know this one. Try again. 🌝";
+ }
+}
+function rentAnswer(correct){
+ if(correct){
+  document.getElementById("rentFeedback").textContent="EXACTLY. Thembi R9,999. Ovy R1. 😭";
+  setTimeout(()=>reward("game5"),900);
+ }else{
+  document.getElementById("rentFeedback").textContent="Please reconsider your financial decisions. 🌝";
+ }
+}
+
+/* EASY PUZZLE: any two tiles can be swapped */
+let puzzle=[0,1,2,3,4,5,6,7,8];
+let selectedTile=null;
+let puzzleSolved=false;
 function shufflePuzzle(){
- puzzleTiles=[0,1,2,3];
-
- // A few swaps only. This is a simple 2x2 puzzle.
- for(let i=0;i<5;i++){
-  const a=Math.floor(Math.random()*4);
-  let b=Math.floor(Math.random()*4);
-  while(b===a)b=Math.floor(Math.random()*4);
-  [puzzleTiles[a],puzzleTiles[b]]=
-  [puzzleTiles[b],puzzleTiles[a]];
+ puzzle=[0,1,2,3,4,5,6,7,8];
+ for(let i=0;i<16;i++){
+  let a=Math.floor(Math.random()*9),b=Math.floor(Math.random()*9);
+  [puzzle[a],puzzle[b]]=[puzzle[b],puzzle[a]];
  }
-
- if(puzzleTiles.every((v,i)=>v===i)){
-  [puzzleTiles[0],puzzleTiles[1]]=
-  [puzzleTiles[1],puzzleTiles[0]];
- }
-
- selectedTile=null;
+ if(puzzle.every((v,i)=>v===i)) [puzzle[0],puzzle[1]]=[puzzle[1],puzzle[0]];
+ selectedTile=null;puzzleSolved=false;
+ document.getElementById("puzzleFinish").classList.add("hidden");
  document.getElementById("puzzleFeedback").textContent="";
  drawPuzzle();
 }
-
 function drawPuzzle(){
  const grid=document.getElementById("puzzleGrid");
  grid.innerHTML="";
-
- puzzleTiles.forEach((piece,pos)=>{
+ puzzle.forEach((piece,pos)=>{
   const tile=document.createElement("div");
-  tile.className="puzzle-tile";
-
+  tile.className="tile";
+  const x=piece%3,y=Math.floor(piece/3);
   tile.style.backgroundImage="url('IMG_5419.jpeg')";
-  const x=piece%2;
-  const y=Math.floor(piece/2);
-  tile.style.backgroundPosition=(x*100)+"% "+(y*100)+"%";
-
+  tile.style.backgroundPosition=(x*50)+"% "+(y*50)+"%";
   if(selectedTile===pos)tile.classList.add("selected");
   tile.onclick=()=>selectPuzzleTile(pos);
   grid.appendChild(tile);
  });
 }
-
 function selectPuzzleTile(pos){
+ if(puzzleSolved)return;
  if(selectedTile===null){
-  selectedTile=pos;
-  drawPuzzle();
-  return;
+  selectedTile=pos;drawPuzzle();return;
  }
-
  if(selectedTile===pos){
-  selectedTile=null;
-  drawPuzzle();
+  selectedTile=null;drawPuzzle();return;
+ }
+ [puzzle[selectedTile],puzzle[pos]]=[puzzle[pos],puzzle[selectedTile]];
+ selectedTile=null;drawPuzzle();
+ if(puzzle.every((v,i)=>v===i)){
+  puzzleSolved=true;
+  document.getElementById("puzzleFeedback").textContent="WE DID IT! Our picture is back together. 🥹";
+  document.getElementById("puzzleFinish").classList.remove("hidden");
+ }
+}
+shufflePuzzle();
+
+function completeMissionOne(){
+ go("messageUnlock");
+}
+
+const awards=[
+ ["Best Listener","For listening to my classroom stories, even when you had schoolwork to do."],
+ ["Safe Place Award","For being there for me and making our friendship feel like home."],
+ ["Best Bunny Award","Because I adore you and there was never any competition."],
+ ["Friendship Fighter","For always fighting to be a good friend and helping me become better."],
+ ["Partner in Nonsense","For all the classroom eye contact, laughter and ridiculous memories."],
+ ["Wife of the Year","Because apparently we're married. No further explanation needed. 😭"]
+];
+function showAward(i){
+ awardIndex=i;
+ const a=awards[i];
+ document.getElementById("awardTitle").textContent="And the award goes to...";
+ document.getElementById("awardName").textContent=a[0];
+ document.getElementById("certAward").textContent=a[0];
+ document.getElementById("certReason").textContent=a[1];
+ document.querySelector("#awardRoom button").textContent=
+ i===awards.length-1?"CLAIM FINAL MISSION":"NEXT AWARD";
+ go("awardRoom");
+}
+function nextAward(){
+ if(awardIndex<awards.length-1)showAward(awardIndex+1);
+ else go("finalMission");
+}
+
+function revealLilies(){
+ document.getElementById("lilyReveal").classList.remove("hidden");
+}
+
+function saveMessage(){
+ const msg=document.getElementById("friendMessage").value.trim();
+ if(!msg){
+  document.getElementById("messageFeedback").textContent="Ma, you need to write something first. 🤭";
   return;
  }
-
- [puzzleTiles[selectedTile],puzzleTiles[pos]]=
- [puzzleTiles[pos],puzzleTiles[selectedTile]];
-
- selectedTile=null;
- drawPuzzle();
-
- if(puzzleTiles.every((v,i)=>v===i)){
-  document.getElementById("puzzleFeedback").textContent=
-   "WE DID IT! The picture is back together. 🥹💗";
-  setTimeout(()=>go("hug"),1500);
- }
+ localStorage.setItem("operationBunnyMessage",msg);
+ document.getElementById("messageFeedback").textContent=
+ "Your message is saved on this device. To deliver it to Ovy, connect a real form-service endpoint first. 💗";
 }
 
 function petals(){
  const box=document.getElementById("petals");
-
  for(let i=0;i<22;i++){
   const s=document.createElement("span");
-  s.className="petal";
-  s.textContent="✿";
+  s.className="petal";s.textContent="✿";
   s.style.left=Math.random()*100+"%";
   s.style.animationDuration=(8+Math.random()*12)+"s";
   s.style.animationDelay=(-Math.random()*15)+"s";
@@ -683,8 +754,6 @@ function petals(){
   box.appendChild(s);
  }
 }
-
-updateEarned();
 petals();
 </script>
 </body>
