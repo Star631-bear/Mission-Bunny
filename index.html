@@ -77,6 +77,7 @@ input{
 }
 .tile{
  aspect-ratio:1;background-size:300% 300%;
+ background-repeat:no-repeat;
  border:1px solid #f5c4ce;border-radius:5px;
  cursor:pointer;position:relative;
 }
@@ -93,10 +94,9 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
 <body>
 <div class="petals" id="petals"></div>
 
-<!-- ENTRANCE -->
 <section class="page active" id="entrance">
  <p class="small">A CLASSIFIED FRIENDSHIP EXPERIENCE</p>
- <img class="character glow" src="assets/9FCB0DDD-ED45-4B93-B238-8158B7908FCD.gif" alt="Ovy waving">
+ <img class="character glow" src="9FCB0DDD-ED45-4B93-B238-8158B7908FCD.gif" alt="Ovy waving">
  <h1>Operation Bunny</h1>
  <p>Well, well, well... look who finally arrived. 🌝</p>
  <div class="panel">
@@ -109,9 +109,8 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
  <footer>Created with love, by Ovy.</footer>
 </section>
 
-<!-- BRIEFING -->
 <section class="page" id="briefing">
- <img class="character" src="assets/IMG_7281.jpeg" alt="Ovy">
+ <img class="character" src="IMG_7281.jpeg" alt="Ovy">
  <h1>Welcome, Mommy.</h1>
  <div class="panel">
   <p>Agent Thembi, your mission is simple.</p>
@@ -122,11 +121,10 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
  </div>
 </section>
 
-<!-- MISSION 1 -->
 <section class="page" id="mission1">
  <h1>Mission 01</h1>
  <h2>The friendship files</h2>
- <img class="character" src="assets/df655ad0-829b-4dba-b7ed-0aa17304031a.jpeg" alt="Thembi">
+ <img class="character" src="df655ad0-829b-4dba-b7ed-0aa17304031a.jpeg" alt="Thembi">
  <div class="panel">
   <p>Let's see how well you remember us.</p>
   <h2 id="question"></h2>
@@ -137,11 +135,10 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
  <div class="progress"><span id="bar1"></span></div>
 </section>
 
-<!-- MISSION 2 -->
 <section class="page" id="mission2">
  <h1>Mission 02</h1>
  <h2>Our future apartment 🏠</h2>
- <img class="photo" src="assets/IMG_5419.jpeg" alt="Our friendship">
+ <img class="photo" src="IMG_5419.jpeg" alt="Our friendship">
  <div class="panel">
   <p>We've found an apartment in Durban.</p>
   <h2>Monthly rent: R10,000</h2>
@@ -155,11 +152,10 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
  </div>
 </section>
 
-<!-- MISSION 3 -->
 <section class="page" id="mission3">
  <h1>Mission 03</h1>
  <h2>Put us back together.</h2>
- <img class="character" src="assets/IMG_7281.jpeg" alt="Ovy">
+ <img class="character" src="IMG_7281.jpeg" alt="Ovy">
  <div class="panel">
   <p>Tap one tile, then tap the empty space beside it to move it. Rebuild the picture!</p>
   <p class="small">The picture is shuffled, but the pieces are all here.</p>
@@ -169,39 +165,36 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
  </div>
 </section>
 
-<!-- MISSION 4 -->
 <section class="page" id="mission4">
  <h1>Mission 04</h1>
  <h2>A little memory break.</h2>
- <img class="photo" src="assets/IMG_5408.png" alt="Bicep heart video call memory">
+ <img class="photo" src="IMG_5408.png" alt="Bicep heart video call memory">
  <div class="panel">
   <p>Some friendships are built on deep conversations.</p>
   <p>Ours are also built on laughing at absolutely nothing, classroom eye contact, and the occasional public embarrassment.</p>
   <h2>Remember the shoelaces?</h2>
   <p>After break, we somehow managed to arrive in class when the bell rang... and still got punished. Then sat there snickering. 😭</p>
-  <img class="character" src="assets/2DFAB090-7EF8-4D89-934A-63DB866F066D.jpeg" alt="Thembi">
+  <img class="character" src="2DFAB090-7EF8-4D89-934A-63DB866F066D.jpeg" alt="Thembi">
   <p>And you still have the audacity to walk slowly while I drag you by your bag.</p>
   <button onclick="completeMission(4)">I remember 😭</button>
  </div>
 </section>
 
-<!-- HUG -->
 <section class="page" id="hug">
  <h1>A little pause...</h1>
  <p>Not every mission needs an answer.</p>
  <div class="panel">
-  <img class="character glow" src="assets/B43802B4-998C-4ECC-AADE-F8492F5CA202.gif" alt="Virtual hug animation">
+  <img class="character glow" src="B43802B4-998C-4ECC-AADE-F8492F5CA202.gif" alt="Virtual hug animation">
   <h2>Virtual hug delivered.</h2>
   <p>This is just a preview, ma. The real one is still waiting for you. And I promise, it's going to be worth the wait. 🥹</p>
   <button onclick="go('awards')">Continue to your awards</button>
  </div>
 </section>
 
-<!-- AWARDS -->
 <section class="page" id="awards">
  <h1>The Bunny Awards</h1>
  <p>Tonight, we celebrate one very special person.</p>
- <img class="character" src="assets/2DFAB090-7EF8-4D89-934A-63DB866F066D.jpeg" alt="Thembi">
+ <img class="character" src="2DFAB090-7EF8-4D89-934A-63DB866F066D.jpeg" alt="Thembi">
  <div class="panel">
   <div class="awards">
    <div class="award"><h2>🏆</h2><b>Best Listener</b><p>For listening to my classroom stories instead of doing your work.</p></div>
@@ -213,11 +206,10 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
  </div>
 </section>
 
-<!-- FINAL LETTER -->
 <section class="page" id="letter">
  <p class="small">FINAL MISSION COMPLETE</p>
  <h1>For my Mommy.</h1>
- <img class="photo" src="assets/IMG_5419.jpeg" alt="The two of us">
+ <img class="photo" src="IMG_5419.jpeg" alt="The two of us">
  <div class="panel">
   <h2>Dear Thembi,</h2>
   <p>Well done mommy! I knew you would complete this mission.</p>
@@ -226,14 +218,16 @@ footer{opacity:.5;margin-top:40px;font-size:12px}
   <div class="heart">♥</div>
   <h2>One year of us.</h2>
   <p>21 February 2026 — Forever in the friendship files.</p>
-  <img class="photo" src="assets/IMG_5408.png" alt="Bicep heart memory">
+  <img class="photo" src="IMG_5408.png" alt="Bicep heart memory">
+  <p>And here's another little memory of me, just because. 🌝</p>
+  <img class="photo" src="temp_image_209B8901-5F8E-4E01-89B9-13BBC8E6AF78.jpeg" alt="Another Ovy photo">
   <p>Love, Ovy 🌝</p>
  </div>
  <footer>OPERATION BUNNY — END OF TRANSMISSION</footer>
 </section>
 
 <script>
-const missions=[ 
+const missions=[
  {q:"What was the rent arrangement in our imaginary Durban apartment?",a:["Half each","Thembi R9,999 and Ovy R1","Ovy pays everything"],correct:1},
  {q:"What do I sometimes drag you by when you're walking too slowly?",a:["Your bag or jersey","Your shoes","Your hair"],correct:0},
  {q:"What do we do when someone in class says something ridiculous?",a:["Pretend not to hear","Look at each other and laugh","Start an argument"],correct:1},
@@ -264,7 +258,8 @@ function showQuestion(){
  document.getElementById("answers").innerHTML="";
  m.a.forEach((a,i)=>{
   let b=document.createElement("button");b.textContent=a;
-  b.onclick=()=>answer(i);document.getElementById("answers").appendChild(b);
+  b.onclick=()=>answer(i);
+  document.getElementById("answers").appendChild(b);
  });
  document.getElementById("score").textContent="Question "+(qi+1)+" of "+missions.length;
  document.getElementById("bar1").style.width=(qi/missions.length*100)+"%";
@@ -273,7 +268,8 @@ function answer(i){
  let m=missions[qi];
  if(i===m.correct){points++;document.getElementById("feedback").textContent="Correct! You actually remember. 😭💗";}
  else document.getElementById("feedback").textContent="Not quite, ma. The files say otherwise. 🌝";
- qi++;setTimeout(()=>{document.getElementById("feedback").textContent="";showQuestion()},850);
+ qi++;
+ setTimeout(()=>{document.getElementById("feedback").textContent="";showQuestion()},850);
 }
 function rent(correct){
  document.getElementById("rentFeedback").textContent=correct?
@@ -291,7 +287,6 @@ function completeMission(n){
 let tiles=[],selected=null;
 function shufflePuzzle(){
  tiles=[0,1,2,3,4,5,6,7,8];
- // Start solved and shuffle by legal moves, preserving solvability.
  let empty=8,prev=-1;
  for(let k=0;k<150;k++){
   let neighbours=[empty-3,empty+3];
@@ -302,53 +297,63 @@ function shufflePuzzle(){
   [tiles[empty],tiles[next]]=[tiles[next],tiles[empty]];
   prev=empty;empty=next;
  }
- selected=null;drawPuzzle();
+ selected=null;
+ document.getElementById("puzzleFeedback").textContent="";
+ drawPuzzle();
 }
 function drawPuzzle(){
- let grid=document.getElementById("puzzle");grid.innerHTML="";
+ let grid=document.getElementById("puzzle");
+ grid.innerHTML="";
  tiles.forEach((piece,pos)=>{
-  let d=document.createElement("div");d.className="tile";
+  let d=document.createElement("div");
+  d.className="tile";
   if(piece===8)d.classList.add("empty");
   else{
-   d.style.backgroundImage="url('assets/IMG_5419.jpeg')";
+   d.style.backgroundImage="url('IMG_5419.jpeg')";
    let x=piece%3,y=Math.floor(piece/3);
    d.style.backgroundPosition=(x*50)+"% "+(y*50)+"%";
   }
   if(selected===pos)d.classList.add("selected");
-  d.onclick=()=>moveTile(pos);grid.appendChild(d);
+  d.onclick=()=>moveTile(pos);
+  grid.appendChild(d);
  });
 }
 function moveTile(pos){
  if(selected===null){
   if(tiles[pos]!==8)selected=pos;
-  drawPuzzle();return;
+  drawPuzzle();
+  return;
  }
  let a=selected,b=pos;
  let adjacent=(Math.abs(a-b)===3)||(Math.floor(a/3)===Math.floor(b/3)&&Math.abs(a-b)===1);
  if(adjacent&&tiles[b]===8){
   [tiles[a],tiles[b]]=[tiles[b],tiles[a]];
-  selected=null;drawPuzzle();
+  selected=null;
+  drawPuzzle();
   if(tiles.every((v,i)=>v===i)){
    document.getElementById("puzzleFeedback").textContent="WE DID IT! The picture is back together. 🥹";
    setTimeout(()=>completeMission(3),1300);
   }
  }else{
-  selected=tiles[pos]===8?null:pos;drawPuzzle();
+  selected=tiles[pos]===8?null:pos;
+  drawPuzzle();
  }
 }
 shufflePuzzle();
 function petals(){
  const box=document.getElementById("petals");
  for(let i=0;i<22;i++){
-  let s=document.createElement("span");s.className="petal";s.textContent="✿";
+  let s=document.createElement("span");
+  s.className="petal";
+  s.textContent="✿";
   s.style.left=Math.random()*100+"%";
   s.style.animationDuration=(8+Math.random()*12)+"s";
   s.style.animationDelay=(-Math.random()*15)+"s";
-  s.style.fontSize=(12+Math.random()*15)+"px";box.appendChild(s);
+  s.style.fontSize=(12+Math.random()*15)+"px";
+  box.appendChild(s);
  }
 }
 petals();
 </script>
 </body>
 </html>
-
